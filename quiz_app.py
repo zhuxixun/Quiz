@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.14
 # -*- coding: utf-8 -*-
 """
 刷题应用 - 基于 questions.xlsx 题库
@@ -147,8 +147,6 @@ class QuizApp:
         btn_frame.pack(fill="x")
         ttk.Button(btn_frame, text="< 上一题", command=self._prev_question).pack(side="left", padx=5)
         ttk.Button(btn_frame, text="随机", command=self._random_jump).pack(side="left", padx=5)
-        self.confirm_btn = ttk.Button(btn_frame, text="确定", command=self._confirm_answer)
-        self.confirm_btn.pack(side="left", padx=5)
         ttk.Button(btn_frame, text="下一题 >", command=self._next_question).pack(side="left", padx=5)
         ttk.Button(btn_frame, text="重新开始", command=self._restart).pack(side="right", padx=5)
 
@@ -182,7 +180,6 @@ class QuizApp:
         self.q_label.config(text=f"题目 {q.q_id}：{q.text}")
         self.answered = False
         self.user_answer = []
-        self.confirm_btn.config(state="normal")
 
         # 创建选项
         for i, opt in enumerate(q.options):
@@ -210,22 +207,18 @@ class QuizApp:
         q = self.questions[self.current_idx]
         if q.is_multi:
             self.user_answer = [v.get() for v in self.option_vars if v.get()]
+            # 多选题：至少选了一个就立即判
+            if not self.user_answer:
+                return
         else:
             for v in self.option_vars:
                 if v.get():
                     self.user_answer = [v.get()]
                     break
+        self._check_answer()
 
-    def _confirm_answer(self):
-        if self.answered:
-            return
+    def _check_answer(self):
         q = self.questions[self.current_idx]
-        self._on_option_click()
-
-        if not self.user_answer:
-            messagebox.showwarning("提示", "请先选择答案")
-            return
-
         self.answered = True
         correct_answers = set(q.answer.upper())
         user_answers = set(self.user_answer)
@@ -234,17 +227,14 @@ class QuizApp:
         if is_correct:
             self.correct_count += 1
 
-        self.confirm_btn.config(state="disabled")
-
-        # 选项颜色反馈：正确=绿色，错误=红色，未选正确选项=橙色
-        correct_set = set(q.answer.upper())
+        # 选项颜色反馈：正确=绿色，错误=红色
         for i, (opt, var) in enumerate(zip(q.options, self.option_vars)):
             letter = opt[0]
             widget = self.option_widgets[i]
-            if letter in correct_set:
-                widget.configure(foreground="#228B22")   # 森林绿=正确答案
+            if letter in correct_answers:
+                widget.configure(foreground="#228B22")   # 绿色=正确答案
             elif letter in user_answers:
-                widget.configure(foreground="#DC143C")   # 深红=选错的
+                widget.configure(foreground="#DC143C")   # 红色=选错的
             else:
                 widget.configure(foreground="")
 
