@@ -1,0 +1,56 @@
+{
+    "questions": [
+        {
+            "type": "单选题",
+            "question": "单选1",
+            "options": {
+                "A": "这是选项A",
+                "B": "这是选项B",
+                "C": "这是选项C",
+                "D": "这是选项D",
+                "E": "正确"
+            },
+            "answer": "E",
+            "knowledge": ""
+        },
+        {
+            "type": "单选题",
+            "question": "单选2",
+            "options": {
+                "A": "这是选项A",
+                "B": "这是选项B",
+                "C": "正确",
+                "D": "这是选项D"
+            },
+            "answer": "C",
+            "knowledge": ""
+        },
+        {
+            "type": "多选题",
+            "question": "多选题1",
+            "options": {
+                "A": "选项A",
+                "B": "正确1",
+                "C": "选项C",
+                "D": "正确2"
+            },
+            "answer": "BD",
+            "knowledge": ""
+        },
+        {
+            "type": "多选题",
+            "question": "多选题2",
+            "options": {
+                "A": "正确1",
+                "B": "正确2",
+                "C": "正确3",
+                "D": "这是选项D",
+                "E": "这是选项E",
+                "F": "这是选项F",
+                "G": "这是选项G"
+            },
+            "answer": "ABC",
+            "knowledge": ""
+        }
+    ]
+}
